@@ -169,7 +169,7 @@ function BookmarksPage() {
                 <div className="d-flex flex-column">
                   {bookmarks.map(bookmark => (
                     <div key={bookmark.id} className="d-flex justify-content-between align-items-center bookmark-row">
-                      <a href={normalizeUrl(bookmark.url)} target="_blank" rel="noopener noreferrer" className="bookmark-link">
+                      <a href={normalizeUrl(bookmark.url)} className="bookmark-link">
                         <Favicon url={bookmark.url} />
                         {bookmark.title}
                       </a>

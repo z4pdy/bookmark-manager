@@ -40,7 +40,7 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
         e.preventDefault();
         const selectedBookmark = searchResults[selectedIndex];
         if (selectedBookmark) {
-          window.open(selectedBookmark.url, "_blank", "noopener,noreferrer");
+          window.open(normalizeUrl(selectedBookmark.url), "_self");
           closeSearchModal();
         }
       }
@@ -81,7 +81,7 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
               <div className="search-results-empty">No results found</div>
             ) : (
             searchResults.map((bookmark, index) => (
-              <a key={bookmark.id} href={normalizeUrl(bookmark.url)} target="_blank" rel="noopener noreferrer"
+              <a key={bookmark.id} href={normalizeUrl(bookmark.url)}
                 className={`search-result-item ${index === selectedIndex ? "search-result-item-active" : ""}`}
               >
                 <Favicon url={bookmark.url} />
