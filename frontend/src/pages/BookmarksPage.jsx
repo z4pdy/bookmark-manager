@@ -32,7 +32,7 @@ function BookmarksPage() {
       .flat()
       .map(bookmark => ({
         ...bookmark,
-        path: bookmark.category ? `${bookmark.category}/${bookmark.title}` : bookmark.title,
+        label: bookmark.category ? `${bookmark.category}/${bookmark.title}` : bookmark.title,
       }));
   }, [groupedBookmarks]);
 

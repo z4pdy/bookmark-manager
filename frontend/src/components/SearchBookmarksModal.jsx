@@ -10,18 +10,27 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
 
   const fuse = useMemo(() => {
     return new Fuse(bookmarksForSearch, {
-      keys: ["path"],
+      keys: ["label"],
       threshold: 0.35,
       ignoreLocation: true,
     });
   }, [bookmarksForSearch]);
 
   const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) {
+    const trimmedSearchQuery = searchQuery.trim();
+    if (!trimmedSearchQuery) {
       return bookmarksForSearch;
     }
 
-    return fuse.search(searchQuery).map(result => result.item);
+    const matches = fuse.search(trimmedSearchQuery).map(result => result.item);
+    return [
+      ...matches, 
+      {
+        id: "google-search",
+        label: `Search Google for "${trimmedSearchQuery}"`,
+        url: `https://www.google.com/search?q=${encodeURIComponent(trimmedSearchQuery)}`,
+      }
+    ]
   }, [searchQuery, fuse, bookmarksForSearch]);
 
   useEffect(() => {
@@ -85,7 +94,7 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
                 className={`search-result-item ${index === selectedIndex ? "search-result-item-active" : ""}`}
               >
                 <Favicon url={bookmark.url} />
-                <span className="search-result-path">{bookmark.path}</span>
+                <span className="search-result-path">{bookmark.label}</span>
               </a>
             ))
           )}
