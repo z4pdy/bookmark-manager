@@ -23,7 +23,7 @@ function BookmarksPage() {
   const [showBookmarkFormModal, setShowBookmarkFormModal] = useState(false);
   const [editingBookmark, setEditingBookmark] = useState(null);
   const [renamingCategory, setRenamingCategory] = useState(null);
-  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [showSearchModal, setShowSearchModal] = useState(true);
   const columnCount = useColumnCount();
   const columns = distributeIntoColumns(Object.entries(groupedBookmarks), columnCount);
 
