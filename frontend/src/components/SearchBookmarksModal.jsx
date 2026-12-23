@@ -93,7 +93,7 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
               <a key={bookmark.id} href={normalizeUrl(bookmark.url)}
                 className={`search-result-item ${index === selectedIndex ? "search-result-item-active" : ""}`}
               >
-                <Favicon url={bookmark.url} />
+                <Favicon url={normalizeUrl(bookmark.url)} />
                 <span className="search-result-path">{bookmark.label}</span>
               </a>
             ))
