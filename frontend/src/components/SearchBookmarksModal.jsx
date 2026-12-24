@@ -1,7 +1,7 @@
 import Fuse from "fuse.js";
 import { useState, useMemo, useEffect } from "react";
 import { Modal } from "react-bootstrap";
-import { normalizeUrl } from "../utils/url";
+import { isDirectUrl, normalizeUrl } from "../utils/url";
 import Favicon from "../components/Favicon";
 
 function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
@@ -23,14 +23,30 @@ function SearchBookmarksModal({ show, setShow, bookmarksForSearch }) {
     }
 
     const matches = fuse.search(trimmedSearchQuery).map(result => result.item);
-    return [
-      ...matches, 
+    let result = matches;
+
+    if (isDirectUrl(trimmedSearchQuery)) {
+      result = [
+        ...result, 
+        {
+          id: "go-to-direct-url",
+          label: `Go to "${trimmedSearchQuery}"`,
+          url: trimmedSearchQuery,
+        }
+      ];
+    }
+
+    result = [
+      ...result,
       {
         id: "google-search",
         label: `Search Google for "${trimmedSearchQuery}"`,
         url: `https://www.google.com/search?q=${encodeURIComponent(trimmedSearchQuery)}`,
       }
-    ]
+    ];
+
+
+    return result;
   }, [searchQuery, fuse, bookmarksForSearch]);
 
   useEffect(() => {

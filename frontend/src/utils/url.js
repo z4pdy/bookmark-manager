@@ -12,3 +12,7 @@ export function normalizeUrl(url) {
     }
   }
 }
+
+export function isDirectUrl(text) {
+  return (text.toLowerCase().startsWith("https://") || text.toLowerCase().startsWith("http://")) && URL.canParse(text);
+}
